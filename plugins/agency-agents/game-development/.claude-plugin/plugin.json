@@ -1,0 +1,10 @@
+{
+  "name": "agency-game-development",
+  "version": "1.0.0",
+  "description": "The Agency: 21 Game Development agents.",
+  "author": {
+    "name": "AgentLand Contributors"
+  },
+  "homepage": "https://github.com/msitarzewski/agency-agents",
+  "license": "MIT"
+}

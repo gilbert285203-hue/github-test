@@ -1,11 +1,103 @@
 {
   "name": "github-test",
-  "owner": { "name": "gilbert285203-hue" },
+  "owner": {
+    "name": "gilbert285203-hue"
+  },
   "plugins": [
     {
       "name": "trail",
       "source": "./plugins/trail",
       "description": "Trail: todos and decisions beside your chat, team rooms, and shared live sessions."
+    },
+    {
+      "name": "agency-academic",
+      "source": "./plugins/agency-agents/academic",
+      "description": "The Agency: 6 Academic agents."
+    },
+    {
+      "name": "agency-design",
+      "source": "./plugins/agency-agents/design",
+      "description": "The Agency: 10 Design agents."
+    },
+    {
+      "name": "agency-engineering",
+      "source": "./plugins/agency-agents/engineering",
+      "description": "The Agency: 67 Engineering agents."
+    },
+    {
+      "name": "agency-finance",
+      "source": "./plugins/agency-agents/finance",
+      "description": "The Agency: 5 Finance agents."
+    },
+    {
+      "name": "agency-game-development",
+      "source": "./plugins/agency-agents/game-development",
+      "description": "The Agency: 21 Game Development agents."
+    },
+    {
+      "name": "agency-gis",
+      "source": "./plugins/agency-agents/gis",
+      "description": "The Agency: 13 GIS agents."
+    },
+    {
+      "name": "agency-healthcare",
+      "source": "./plugins/agency-agents/healthcare",
+      "description": "The Agency: 3 Healthcare agents."
+    },
+    {
+      "name": "agency-marketing",
+      "source": "./plugins/agency-agents/marketing",
+      "description": "The Agency: 37 Marketing agents."
+    },
+    {
+      "name": "agency-paid-media",
+      "source": "./plugins/agency-agents/paid-media",
+      "description": "The Agency: 7 Paid Media agents."
+    },
+    {
+      "name": "agency-product",
+      "source": "./plugins/agency-agents/product",
+      "description": "The Agency: 6 Product agents."
+    },
+    {
+      "name": "agency-project-management",
+      "source": "./plugins/agency-agents/project-management",
+      "description": "The Agency: 7 Project Management agents."
+    },
+    {
+      "name": "agency-research",
+      "source": "./plugins/agency-agents/research",
+      "description": "The Agency: 1 Research agents."
+    },
+    {
+      "name": "agency-sales",
+      "source": "./plugins/agency-agents/sales",
+      "description": "The Agency: 9 Sales agents."
+    },
+    {
+      "name": "agency-security",
+      "source": "./plugins/agency-agents/security",
+      "description": "The Agency: 12 Security agents."
+    },
+    {
+      "name": "agency-spatial-computing",
+      "source": "./plugins/agency-agents/spatial-computing",
+      "description": "The Agency: 6 Spatial Computing agents."
+    },
+    {
+      "name": "agency-specialized",
+      "source": "./plugins/agency-agents/specialized",
+      "description": "The Agency: 59 Specialized agents."
+    },
+    {
+      "name": "agency-support",
+      "source": "./plugins/agency-agents/support",
+      "description": "The Agency: 6 Support agents."
+    },
+    {
+      "name": "agency-testing",
+      "source": "./plugins/agency-agents/testing",
+      "description": "The Agency: 9 Testing agents."
     }
   ]
 }

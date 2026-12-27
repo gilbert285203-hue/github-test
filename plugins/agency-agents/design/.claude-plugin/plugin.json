@@ -1,0 +1,10 @@
+{
+  "name": "agency-design",
+  "version": "1.0.0",
+  "description": "The Agency: 10 Design agents.",
+  "author": {
+    "name": "AgentLand Contributors"
+  },
+  "homepage": "https://github.com/msitarzewski/agency-agents",
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "agency-sales",
+  "version": "1.0.0",
+  "description": "The Agency: 9 Sales agents.",
+  "author": {
+    "name": "AgentLand Contributors"
+  },
+  "homepage": "https://github.com/msitarzewski/agency-agents",
+  "license": "MIT"
+}

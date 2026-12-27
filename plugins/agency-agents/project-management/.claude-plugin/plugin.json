@@ -1,0 +1,10 @@
+{
+  "name": "agency-project-management",
+  "version": "1.0.0",
+  "description": "The Agency: 7 Project Management agents.",
+  "author": {
+    "name": "AgentLand Contributors"
+  },
+  "homepage": "https://github.com/msitarzewski/agency-agents",
+  "license": "MIT"
+}

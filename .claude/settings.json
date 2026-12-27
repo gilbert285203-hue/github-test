@@ -8,6 +8,24 @@
     }
   },
   "enabledPlugins": {
-    "trail@github-test": true
+    "trail@github-test": true,
+    "agency-academic@github-test": true,
+    "agency-design@github-test": true,
+    "agency-engineering@github-test": true,
+    "agency-finance@github-test": true,
+    "agency-game-development@github-test": true,
+    "agency-gis@github-test": true,
+    "agency-healthcare@github-test": true,
+    "agency-marketing@github-test": true,
+    "agency-paid-media@github-test": true,
+    "agency-product@github-test": true,
+    "agency-project-management@github-test": true,
+    "agency-research@github-test": true,
+    "agency-sales@github-test": true,
+    "agency-security@github-test": true,
+    "agency-spatial-computing@github-test": true,
+    "agency-specialized@github-test": true,
+    "agency-support@github-test": true,
+    "agency-testing@github-test": true
   }
 }

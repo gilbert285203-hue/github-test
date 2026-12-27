@@ -1,0 +1,10 @@
+{
+  "name": "agency-healthcare",
+  "version": "1.0.0",
+  "description": "The Agency: 3 Healthcare agents.",
+  "author": {
+    "name": "AgentLand Contributors"
+  },
+  "homepage": "https://github.com/msitarzewski/agency-agents",
+  "license": "MIT"
+}

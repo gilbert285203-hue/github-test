@@ -1,0 +1,10 @@
+{
+  "name": "agency-gis",
+  "version": "1.0.0",
+  "description": "The Agency: 13 GIS agents.",
+  "author": {
+    "name": "AgentLand Contributors"
+  },
+  "homepage": "https://github.com/msitarzewski/agency-agents",
+  "license": "MIT"
+}

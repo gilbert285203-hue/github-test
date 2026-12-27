@@ -1,0 +1,10 @@
+{
+  "name": "agency-support",
+  "version": "1.0.0",
+  "description": "The Agency: 6 Support agents.",
+  "author": {
+    "name": "AgentLand Contributors"
+  },
+  "homepage": "https://github.com/msitarzewski/agency-agents",
+  "license": "MIT"
+}
