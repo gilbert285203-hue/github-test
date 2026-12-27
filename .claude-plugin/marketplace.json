@@ -1,11 +1,33 @@
 {
   "name": "github-test",
-  "owner": { "name": "gilbert285203-hue" },
+  "owner": {
+    "name": "gilbert285203-hue"
+  },
   "plugins": [
     {
       "name": "trail",
       "source": "./plugins/trail",
       "description": "Trail: todos and decisions beside your chat, team rooms, and shared live sessions."
+    },
+    {
+      "name": "trading-skills-analysis",
+      "source": "./plugins/trading-skills/analysis",
+      "description": "Market regime, breadth, news, and chart analysis skills. Part of Claude Trading Skills (24 skills bundled from skills/)."
+    },
+    {
+      "name": "trading-skills-portfolio",
+      "source": "./plugins/trading-skills/portfolio",
+      "description": "Portfolio, position sizing, journaling, and dividend ops skills. Part of Claude Trading Skills (25 skills bundled from skills/)."
+    },
+    {
+      "name": "trading-skills-screeners",
+      "source": "./plugins/trading-skills/screeners",
+      "description": "Equity screener and candidate discovery skills. Part of Claude Trading Skills (21 skills bundled from skills/)."
+    },
+    {
+      "name": "trading-skills-backtesting",
+      "source": "./plugins/trading-skills/backtesting",
+      "description": "Backtest, edge research, and strategy design skills. Part of Claude Trading Skills (22 skills bundled from skills/)."
     }
   ]
 }
