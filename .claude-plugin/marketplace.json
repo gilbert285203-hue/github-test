@@ -1,0 +1,11 @@
+{
+  "name": "github-test",
+  "owner": { "name": "gilbert285203-hue" },
+  "plugins": [
+    {
+      "name": "trail",
+      "source": "./plugins/trail",
+      "description": "Trail: todos and decisions beside your chat, team rooms, and shared live sessions."
+    }
+  ]
+}
