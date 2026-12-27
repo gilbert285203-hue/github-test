@@ -11,7 +11,7 @@
     "trail@github-test": true,
     "trading-skills-analysis@github-test": true,
     "trading-skills-portfolio@github-test": true,
-    "trading-skills-screeners@github-test": false,
+    "trading-skills-screeners@github-test": true,
     "trading-skills-backtesting@github-test": false
   }
 }

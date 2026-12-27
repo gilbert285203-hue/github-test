@@ -8,7 +8,7 @@
 |---|---|---|---|
 | `trading-skills-analysis` | `analysis` | 24 | 啟用 |
 | `trading-skills-portfolio` | `portfolio` | 25 | 啟用 |
-| `trading-skills-screeners` | `screeners` | 21 | 停用 |
+| `trading-skills-screeners` | `screeners` | 21 | 啟用 |
 | `trading-skills-backtesting` | `backtesting` | 22 | 停用 |
 
 - 開啟或停用：修改 `.claude/settings.json` 裡對應的 `true` / `false`。
