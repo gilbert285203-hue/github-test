@@ -1,0 +1,6 @@
+{
+  "name": "@nanonets/graft",
+  "version": "0.33.0",
+  "private": true,
+  "type": "module"
+}

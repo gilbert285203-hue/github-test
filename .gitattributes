@@ -1,0 +1,2 @@
+# Keep shell scripts and bundles byte-for-byte on Windows too.
+plugins/trail/** -text

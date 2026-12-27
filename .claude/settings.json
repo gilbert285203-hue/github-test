@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "github-test": {
+      "source": {
+        "source": "github",
+        "repo": "gilbert285203-hue/github-test"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "trail@github-test": true
+  }
+}
