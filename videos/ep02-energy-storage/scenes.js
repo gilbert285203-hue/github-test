@@ -110,7 +110,10 @@ function s6(t){ // close + teaser
   rich([['下一集',C.white]],350,92,t,2.6);rich([['陽光',C.yellow],['怎麼變成電？',C.white]],485,108,t,2.8);
   group(out(t,3,3.5),()=>{text('資料來源',540,1375,34,{w:700,c:C.mist});['台灣電力公司，經公視、中央社（2023）、數位時代報導','每戶用電：台電 2025 年統計；70 萬戶為本片估算'].forEach((s,i)=>text(s,540,1427+i*48,32,{w:500,c:C.mist}))});
 }
-const SCENES=[[s1,5],[s2,6.5],[s3,14],[s4,5.5],[s5,6.5],[s6,5.5]],X=.35,TAG='再生能源 EP.2 儲能';
+// With narration, each scene's clock is stretched so its cues meet the spoken lines.
+const warp=k=>t=>{let i=k.findIndex(p=>t<p[0]);if(i<0)return k.at(-1)[1]+t-k.at(-1)[0];i=Math.max(1,i);const[a,b]=k[i-1],[c,d]=k[i];return b+(t-a)/(c-a)*(d-b)};
+const PLAIN=[[s1,5],[s2,6.5],[s3,14],[s4,5.5],[s5,6.5],[s6,5.5]],NARRATED=location.search==='?narrated';
+const SCENES=NARRATED?PLAIN.map(([f],i)=>{const w=warp(TIMELINE[i]);return[t=>f(w(t)),TIMELINE[i].at(-1)[0]]}):PLAIN,X=.35,TAG='再生能源 EP.2 儲能';
 window.STARTS=SCENES.reduce((a,s)=>[...a,a.at(-1)+s[1]],[0]);window.DURATION=STARTS.at(-1);
 window.renderAt=T=>{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
   let i=STARTS.findIndex((s,k)=>T<STARTS[k+1]);if(i<0)i=SCENES.length-1;const t=T-STARTS[i];
@@ -119,4 +122,4 @@ window.renderAt=T=>{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRec
   ctx.fillStyle='#061428b0';rr(330,150,420,64,32);ctx.fill();text(TAG,540,194,34,{w:700});
   if(T>DURATION-.4){ctx.fillStyle=`rgba(6,20,40,${lin(T,DURATION-.4,DURATION)})`;ctx.fillRect(0,0,W,H)}};
 window.ready=fetchFonts();
-async function fetchFonts(){const s=[...SCENES.map(s=>s[0]),TAG].join('');for(const w of[500,600,700,800,900])await document.fonts.load(`${w} 40px ${FONT}`,s);return document.fonts.size}
+async function fetchFonts(){const s=[...PLAIN.map(s=>s[0]),TAG].join('');for(const w of[500,600,700,800,900])await document.fonts.load(`${w} 40px ${FONT}`,s);return document.fonts.size}
