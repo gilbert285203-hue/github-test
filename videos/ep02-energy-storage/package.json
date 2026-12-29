@@ -1,0 +1,2 @@
+{"name":"ep02-energy-storage","private":true,"scripts":{"build":"python3 audio.py && node render.js"},
+"dependencies":{"@fontsource-variable/noto-sans-tc":"^6.0.0"}}
