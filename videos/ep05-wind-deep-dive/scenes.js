@@ -81,10 +81,10 @@ function s6(t){ // recap and teaser
   [[150,1060,130,.2],[930,1040,140,1.1],[540,960,240,.6]].forEach(([x,y,R,o])=>{tower(x,y,R,1420);rotorN(x,y,R,t*SPIN*1.3+o,3)});waves(1390,t);shade(.75,380,680);
   rich([['小小的',C.white],['風',C.yellow],['，大大的學問',C.white]],370,96,t,.1,2.9);
   group(1-n,()=>[['風速 2 倍，發電最多 8 倍',.5],['靠升力轉動，不是被推著轉',.9],['颱風天會自動停機',1.3]].forEach(([s,a],i)=>{const p=out(t,a,a+.4);group(p,()=>{ctx.translate((1-p)*-80,0);ctx.fillStyle='#061428d8';rr(120,1175+i*118,840,96,48);ctx.fill();disc(178,1223+i*118,24,C.yellow);text(String(i+1),178,1237+i*118,38,{c:C.deep});text(s,225,1240+i*118,48,{align:'left',w:700})})}));
-  rich([['下一集',C.white]],350,92,t,3.2);rich([['地底的熱',C.orange],['也能發電？',C.white]],485,104,t,3.4);
+  rich([['還想看',C.white],['哪種能源？',C.yellow]],350,104,t,3.2);rich([['留言告訴我',C.white]],485,104,t,3.5);
   group(out(t,3.6,4),()=>{ctx.fillStyle='#061428d8';rr(70,1235,940,275,32);ctx.fill();text('資料來源',540,1290,34,{w:700});['風速立方關係：賓州州立大學、倫敦瑪麗王后大學','理論上限 59.3%：伊利諾大學課程講義','停機與耐風標準：經濟部、標準檢驗局','8 倍為達額定功率前的理論值・畫面為示意動畫'].forEach((s,i)=>text(s,540,1340+i*46,32,{w:500}))});
 }
-const SCENES=[[s1,6.2],[s2,8],[s3,6.5],[s4,7.3],[s5,9.5],[s6,7.5]],X=.35,TAG='再生能源 EP.4 風力的祕密';
+const SCENES=[[s1,6.2],[s2,8],[s3,6.5],[s4,7.3],[s5,9.5],[s6,7.5]],X=.35,TAG='再生能源 EP.5 風力的祕密';
 window.STARTS=SCENES.reduce((a,s)=>[...a,a.at(-1)+s[1]],[0]);window.DURATION=STARTS.at(-1);
 window.renderAt=T=>{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
   let i=STARTS.findIndex((s,k)=>T<STARTS[k+1]);if(i<0)i=SCENES.length-1;const t=T-STARTS[i];

@@ -1,4 +1,4 @@
-// node render.js            -> build/video.mp4 + audio = ep04-wind-deep-dive.mp4
+// node render.js            -> build/video.mp4 + audio = ep04-geothermal.mp4
 // node render.js --stills 1,2.5  -> build/still-*.jpg
 const {chromium}=require('playwright'),fs=require('fs'),{spawnSync}=require('child_process'),path=require('path');
 const FPS=30,WORKERS=4,arg=process.argv.indexOf('--stills');fs.rmSync('build/f',{recursive:true,force:true});fs.mkdirSync('build/f',{recursive:true});
@@ -8,4 +8,4 @@ const FPS=30,WORKERS=4,arg=process.argv.indexOf('--stills');fs.rmSync('build/f',
   if(arg>0){const p=await open();for(const T of process.argv[arg+1].split(','))await shot(p,+T,`build/still-${T.padStart(5,'0')}.jpg`);return b.close()}
   let n;await Promise.all([...Array(WORKERS).keys()].map(async w=>{const p=await open();n=Math.round(await p.evaluate(()=>DURATION)*FPS);for(let i=w;i<n;i+=WORKERS)await shot(p,i/FPS,`build/f/${String(i).padStart(5,'0')}.jpg`)}));
   await b.close();
-  const r=spawnSync('ffmpeg',['-y','-v','error','-framerate',FPS,'-i','build/f/%05d.jpg','-i','build/music.wav','-frames:v',n,'-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','19','-preset','slow','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart','ep04-wind-deep-dive.mp4'],{stdio:'inherit'});process.exit(r.status)})();
+  const r=spawnSync('ffmpeg',['-y','-v','error','-framerate',FPS,'-i','build/f/%05d.jpg','-i','build/music.wav','-frames:v',n,'-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','19','-preset','slow','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart','ep04-geothermal.mp4'],{stdio:'inherit'});process.exit(r.status)})();
