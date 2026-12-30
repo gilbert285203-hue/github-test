@@ -49,3 +49,5 @@ with wave.open('build/audio.wav','wb') as w: w.setnchannels(2);w.setsampwidth(2)
 if NAR:  # duck the music under the voice, then level for social platforms
     subprocess.run(['ffmpeg','-y','-v','error','-i','build/audio.wav','-i','build/voice.wav','-filter_complex',
      '[1]aresample=48000,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,apad,pan=stereo|c0=c0|c1=c0,asplit[v][k];[0]volume=-12dB[m];[m][k]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=350[d];[d][v]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000','-t',str(DUR),'build/mix.wav'],check=True)
+# music-only mix for the version without voice-over
+subprocess.run(['ffmpeg','-y','-v','error','-i','build/audio.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000','-t',str(DUR),'build/music.wav'],check=True)
