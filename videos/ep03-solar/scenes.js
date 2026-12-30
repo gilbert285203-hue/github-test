@@ -92,20 +92,17 @@ function s5(t){ // Taiwan now
   [[60,1560,230,200],[370,1580,210,260],[680,1560,240,180]].forEach(([x,y,w,h],i)=>rooftop(x,y,w,h,cs[i],out(t,2.9+i*.15,3.4+i*.15),i+9));
   let g=ctx.createLinearGradient(0,1530,0,1700);g.addColorStop(0,'#1c4a4a00');g.addColorStop(.4,'#1c4a4a');ctx.fillStyle=g;ctx.fillRect(0,1530,W,400);
 }
-function s6(t){ // all three, then the underground teaser
-  const n=io(t,2.4,3.3);ctx.save();ctx.translate(0,-n*900);
+function s6(t){ // all three, then push in on a turbine for the next episode
+  const n=io(t,2.4,3.3);ctx.save();{const z=1+n*1.5;ctx.translate(lerp(770,540,n),lerp(1020,960,n));ctx.scale(z,z);ctx.translate(-770,-1020)};
   let g=ctx.createLinearGradient(0,0,0,1500);g.addColorStop(0,'#153a6b');g.addColorStop(1,'#ff9d5c');ctx.fillStyle=g;ctx.fillRect(0,0,W,2600);glow(300,1090,700,'#ffb347',.7);disc(300,1090,90,'#fff1c2');
   poly([[-10,1320],[180,1130],[360,1250],[560,1040],[760,1260],[930,1130],[1090,1240],[1090,1500],[-10,1500]],'#7a5a6a');
   [[770,1020,150,1.1],[950,1060,120,2],[600,1090,105,.4]].forEach(([x,y,R,o])=>turbine(x,y,R,1400,t*SPIN*1.4+o));
   poly([[-10,1390],[1090,1360],[1090,2700],[-10,2700]],'#24503f');ctx.fillStyle='#3f9ad8';ctx.beginPath();ctx.ellipse(800,1475,250,42,0,0,TAU);ctx.fill();group(.5,()=>{for(let i=0;i<6;i++){ctx.fillStyle=C.white;ctx.fillRect(620+((rnd(i)*340+t*20)%340),1452+i*9,46,4)}});
   for(let i=0;i<3;i++){const x=70+i*165,y=1500;poly([[x,y],[x+140,y],[x+175,y-80],[x+35,y-80]],'#1f66ab');for(let k=1;k<4;k++)line([[x+k*35,y],[x+35+k*35,y-80]],'#a9cdec',2);line([[x+17,y-40],[x+157,y-40]],'#a9cdec',2);line([[x,y],[x+140,y],[x+175,y-80],[x+35,y-80],[x,y]],'#e6eef5',4)}
-  // underground
-  g=ctx.createLinearGradient(0,1570,0,2800);g.addColorStop(0,'#5a4436');g.addColorStop(.5,'#5c2b22');g.addColorStop(1,'#c2401f');ctx.fillStyle=g;ctx.fillRect(-10,1580,1100,1400);
-  for(let k=0;k<3;k++){ctx.save();ctx.globalAlpha=.25;ctx.beginPath();ctx.moveTo(-10,1720+k*150);for(let x=-10;x<=1090;x+=30)ctx.lineTo(x,1700+k*150+Math.sin(x*.007+k*2)*22);ctx.lineTo(1090,3000);ctx.lineTo(-10,3000);ctx.fillStyle='#2a0f0c';ctx.globalAlpha=.12;ctx.fill();ctx.restore()}
-  group(n,()=>{glow(540,2600,760,'#ff6a2a',.8+.1*Math.sin(t*4));for(let i=0;i<34;i++){const u=(rnd(i)+t*.22)%1;group(Math.sin(Math.PI*u),()=>{const x=rnd(i+9)*W+Math.sin(t*2+i)*14,y=2620-u*900;glow(x,y,26,'#ffb347',.8);disc(x,y,4+rnd(i+3)*5,'#ffe2a0')})}});ctx.restore();
-  shade(.72,330,660);group(n,()=>shade(.93,400,650));rich([['風、水、',C.white],['陽光',C.yellow]],350,108,t,.1,2.4);rich([['都能變成電',C.white]],485,104,t,.7,2.4);
-  rich([['下一集',C.white]],350,92,t,2.8);rich([['地底的熱',C.orange],['也能發電？',C.white]],485,104,t,3);
-  group(out(t,3.2,3.7),()=>{ctx.fillStyle='#061428c8';rr(90,1235,900,225,32);ctx.fill();text('資料來源',540,1290,34,{w:700});['台灣裝置容量：經濟部能源署（中央社 2026/12 報導）','日照能量：美國能源部數據・效率：EnergySage、Solar.com','地圖：Natural Earth・畫面為示意動畫'].forEach((s,i)=>text(s,540,1340+i*46,31,{w:500}))});
+  ctx.restore();
+  shade(.72,330,660);group(n,()=>shade(.6,400,650));rich([['風、水、',C.white],['陽光',C.yellow]],350,108,t,.1,2.4);rich([['都能變成電',C.white]],485,104,t,.7,2.4);
+  rich([['下一集',C.white]],350,92,t,2.8);rich([['葉片',C.yellow],['為什麼會轉？',C.white]],485,108,t,3);
+  group(out(t,3.2,3.7),()=>{ctx.fillStyle='#061428c8';rr(90,1315,900,225,32);ctx.fill();text('資料來源',540,1370,34,{w:700});['台灣裝置容量：經濟部能源署（中央社 2026/12 報導）','日照能量：美國能源部數據・效率：EnergySage、Solar.com','地圖：Natural Earth・畫面為示意動畫'].forEach((s,i)=>text(s,540,1420+i*46,31,{w:500}))});
 }
 const warp=k=>t=>{let i=k.findIndex(p=>t<p[0]);if(i<0)return k.at(-1)[1]+t-k.at(-1)[0];i=Math.max(1,i);const[a,b]=k[i-1],[c,d]=k[i];return b+(t-a)/(c-a)*(d-b)};
 const FN=[s1,s2,s3,s4,s5,s6],SCENES=FN.map((f,i)=>{const w=warp(TIMELINE[i]);return[t=>f(w(t)),TIMELINE[i].at(-1)[0]]}),X=.35,TAG='再生能源 EP.3 太陽能';
