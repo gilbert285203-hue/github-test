@@ -16,6 +16,17 @@ function globe(t,from,to){const k=io(t,0,1.3),cx=225,cy=795,R=165,lo=lerp(from[0
 function stat(t,a,b,c){group(out(t,1.3,1.7),()=>{card(425,650,595,300,36);text(a,722,722,46,{w:700,c:C.mist});text(b,722,830,70,{c:C.yellow});text(c,722,906,40,{w:600,c:C.mist})})}
 const P={tw:[-239,23.7],eu:[10,49],us:[-98,39],jp:[-222,36.5]};
 
+function s0(t){ // hook: a bucket poured into a reservoir
+  sky('#0a2a4d','#1d6a8c');const Y=1120,mix=io(t,.5,3),sf=x=>Y+Math.sin(x*.012+t*3)*12+Math.sin(x*.03-t*4)*5+Math.exp(-(((x-500)/90)**2))*18*Math.sin(t*14);
+  poly([[0,1000],[170,880],[330,1010],[520,900],[700,1030],[1080,860],[1080,1300],[0,1300]],'#123f5c');
+  const g=ctx.createLinearGradient(0,Y,0,H);g.addColorStop(0,'#2f9fe0');g.addColorStop(1,'#0a3a66');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-10,H);for(let x=-10;x<=1100;x+=12)ctx.lineTo(x,sf(x));ctx.lineTo(1100,H);ctx.fill();
+  for(let i=0;i<150;i++){const a=rnd(i)*TAU,q=Math.pow(rnd(i+50),.6),rx=lerp(60,560,mix)*q,ry=lerp(40,330,mix)*q,x=500+Math.cos(a+t*.5)*rx,y=1180+lerp(40,230,mix)+Math.sin(a+t*.5)*ry;if(y>Y+25)group(lerp(.95,.5,mix),()=>disc(x,y,lerp(24,9,mix)+rnd(i+7)*5,lerpC('#7be08f','#55b9d8',mix*rnd(i+3))))}
+  for(let i=0;i<150;i++){const x=rnd(i+200)*W,y=Y+60+rnd(i+300)*(H-Y);group(.45,()=>disc(x+Math.sin(t*2+i)*14,y,6+rnd(i+5)*6,'#7cc9f2'))}
+  ctx.strokeStyle='#7be08f';ctx.lineCap='round';ctx.lineWidth=lerp(62,0,lin(t,1.7,2.3));if(t<2.3){ctx.beginPath();ctx.moveTo(655,890);ctx.quadraticCurveTo(505,905,500,Y+30);ctx.stroke();ctx.strokeStyle='#c8f7d2';ctx.lineWidth*=.25;ctx.stroke();for(let i=0;i<16;i++){const u=(t*1.8+rnd(i))%1;disc(500+(rnd(i+4)-.5)*300*u,Y-190*u*(1-u)*(1+rnd(i+8)*2),10*(1-u)+3,'#a5f0b5')}}
+  ctx.save();ctx.translate(800,845);ctx.rotate(-1.15+.03*Math.sin(t*9)+.5*io(t,2,2.8));ctx.strokeStyle='#dfe7ee';ctx.lineWidth=11;ctx.beginPath();ctx.arc(0,-100,112,Math.PI*1.05,Math.PI*1.95);ctx.stroke();poly([[-120,-110],[120,-110],[88,130],[-88,130]],'#e4ebf1');poly([[-112,-50],[112,-50],[104,8],[-104,8]],'#3ba866');ctx.fillStyle='#3ba866';ctx.beginPath();ctx.ellipse(0,-110,120,26,0,0,TAU);ctx.fill();ctx.restore();
+  group(out(t,1.7,2),()=>{const k=1+.06*Math.sin(t*9);ctx.translate(540,1510);ctx.scale(k,k);glow(0,-60,230,'#ffc53d',.5);text('？',0,0,260,{c:C.yellow})});
+  shade(.9,560,800);const z=lerp(1.12,1,out(t,-.1,.25));ctx.save();ctx.translate(540,400);ctx.scale(z,z);ctx.translate(-540,-400);text('一桶水倒進水庫',540,365,126);ctx.restore();group(out(t,.55,.8),()=>text('還找得到你那桶嗎？',540,565,104,{c:C.yellow}));
+}
 function s1(t){ // everything mixes in the grid
   BG();ctx.fillStyle='#0b2c50';ctx.fillRect(0,1500,W,H);turbine(190,840,140,1060,t*SPIN*1.5);panel(540,1000,1.15);line([[440,1062],[640,1062]],'#8ea9c0',8);
   steam(925,850,t,.7);poly([[850,1062],[872,880],[978,880],[1000,1062]],'#8a98a5');ctx.fillStyle='#6c7a87';ctx.fillRect(866,872,118,18);
@@ -23,7 +34,7 @@ function s1(t){ // everything mixes in the grid
   for(let i=0;i<54;i++){const[x,c]=src[i%3],u=(rnd(i)+t*.42)%1,x1=mix[0]+(x-540)*.35;if(u<.5)disc(x,lerp(1075,1160,u*2),10,c);else disc(lerp(x,x1,u*2-1),lerp(1160,1240,u*2-1),10,c)}
   glow(540,1290,300,'#3f8fe0',.35);ctx.fillStyle='#061428';rr(250,1215,580,160,80);ctx.fill();ctx.save();rr(250,1215,580,160,80);ctx.clip();for(let i=0;i<110;i++){const a=i*2.4+t*(.9+rnd(i));disc(540+Math.cos(a)*(40+rnd(i+4)*240),1295+Math.sin(a*1.3)*(10+rnd(i+8)*58),10,src[i%3][1])}ctx.restore();ctx.strokeStyle='#7fb3ea';ctx.lineWidth=7;rr(250,1215,580,160,80);ctx.stroke();
   for(let i=0;i<9;i++){const u=(i/9+t*.6)%1;disc(540,lerp(1385,1500,u),10,src[i%3][1])}factory(540,1680,1.25);
-  rich([['買綠電，',C.yellow],['怎麼證明？',C.white]],350,102,t,-.4);rich([['電進了電網，',C.white],['全混在一起',C.yellow]],485,86,t,2.3);
+  rich([['買綠電，',C.yellow],['就像這樣',C.white]],350,108,t,0);rich([['電一進電網，',C.white],['全混在一起',C.yellow]],485,86,t,.8);
 }
 function s2(t){ // 1,000 kWh becomes a certificate
   BG();const n=Math.round(1000*io(t,.5,2.6)),p=out(t,2.7,3.2);turbine(270,880,210,1290,t*SPIN*1.5);ctx.fillStyle='#2f7a63';ctx.fillRect(0,1285,W,H);
@@ -31,7 +42,7 @@ function s2(t){ // 1,000 kWh becomes a certificate
   group(1-p,()=>{card(560,850,440,230,40);text(n.toLocaleString('en-US')+' 度',780,995,92,{c:C.yellow})});
   if(p>0){glow(780,960,360,GREEN,.4*p);cert(780,970,2.15*p,(1-p)*-.5+Math.sin(t*2)*.02)}
   group(out(t,3.5,3.9),()=>{card(90,1380,900,190,44,C.yellow);text('1,000 度綠電 = 1 張',540,1500,78,{c:C.deep})});
-  rich([['答案是',C.white],['一張憑證',C.yellow]],350,112,t,.1);rich([['證明這些電來自綠能',C.white]],485,92,t,2.8);
+  rich([['怎麼證明？',C.white],['靠一張憑證',C.yellow]],350,98,t,.1);rich([['證明這些電來自綠能',C.white]],485,92,t,2.8);
 }
 function s3(t){ // Taiwan: bundled
   BG();globe(t,P.jp,P.tw);stat(t,'憑證累計核發','超過 1,500 萬張','截至 2026 年 7 月');
@@ -91,7 +102,7 @@ function s9(t){ // recap, then subscribe and share
   group(out(t,4.5,4.9),()=>{card(60,970,960,150,36,C.yellow);text('你願意為綠電多付一點錢嗎？',540,1064,62,{c:C.deep})});
   group(out(t,4.3,4.7),()=>{card(60,1160,960,420,32,'#061428f0');text('資料來源',540,1216,34,{w:700});['歐洲：AIB 2025 年報（1,091 TWh）','美國：BloombergNEF（含核能等潔淨電力）','日本：JEPX 2026 年度第 1 回拍賣','台灣憑證：國家再生能源憑證中心（2026/7）','台灣採購量、價格：中經院 RE100 年報（2026/12）','台灣新制：再生能源憑證實施辦法（2026/11/30）','餘電數字：舉例說明；圖表：示意動畫'].forEach((s,i)=>text(s,540,1268+i*46,32,{w:500}))});
 }
-const SCENES=[[s1,6],[s2,5.5],[s4,6],[s5,7],[s6,5.5],[s3,6],[s7,6.5],[s8,7],[s9,9]],X=.35,TAG='再生能源 EP.8 買綠電';
+const SCENES=[[s0,3.2],[s1,4],[s2,5.5],[s4,6],[s5,7],[s6,5.5],[s3,6],[s7,6.5],[s8,7],[s9,9]],X=.35,TAG='再生能源 EP.8 買綠電';
 window.STARTS=SCENES.reduce((a,s)=>[...a,a.at(-1)+s[1]],[0]);window.DURATION=STARTS.at(-1);
 window.renderAt=T=>{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
   let i=STARTS.findIndex((s,k)=>T<STARTS[k+1]);if(i<0)i=SCENES.length-1;const t=T-STARTS[i];
