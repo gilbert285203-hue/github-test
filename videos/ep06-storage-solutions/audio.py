@@ -1,6 +1,6 @@
 """Original score and effects, synthesised from scratch (no samples, no licensing)."""
 import numpy as np, wave, os, subprocess
-SR,DUR=48000,58.0
+SR,DUR=48000,65.2
 n=int(SR*DUR); rng=np.random.default_rng(7); L=np.zeros(n); R=np.zeros(n)
 hz=lambda m:440*2**((m-69)/12)
 def add(sig,at,g=1,pan=0):
@@ -31,15 +31,16 @@ while b*bar<DUR:
             if k%2==0: add(np.sin(2*np.pi*(48*t+5*(1-np.exp(-t*35))))*np.exp(-t*14),at+k*beat,.32)
             h=np.diff(rng.standard_normal(int(.06*SR)),prepend=0)*np.exp(-np.arange(int(.06*SR))/SR*70); add(h,at+(k+.5)*beat,.022,.2)
     b+=1
-t=np.arange(n)/SR; env=np.interp(t,[0,6,6.5,20,21,27,28.5,35,37,44,58],[.07,.07,.02,.02,.06,.06,.05,.05,.02,.03,.04])*(1+.25*np.sin(t*2.1))  # wind, then liquid and gas flowing
+t=np.arange(n)/SR; env=np.interp(t,[0,6,6.5,20,21,27,28.5,35,37,44,65.2],[.07,.07,.02,.02,.06,.06,.05,.05,.02,.03,.04])*(1+.25*np.sin(t*2.1))  # wind, then liquid and gas flowing
 L+=band(DUR,150,1000)*env; R+=band(DUR,150,1000)*env
-for s in (6,12.5,19.8,27.8,35.8,44,49.5):   # transitions
+for s in (6,12.5,19.8,27.8,35.8,44,49.5,56.7):   # transitions
     w=band(.8,500,5000); x=np.linspace(0,1,len(w)); add(w*np.sin(np.pi*x)**2,s-.3,.13)
 for i in range(12): add(tone(84+(i*5)%9,.25,16),2.5+i*.25,.035,.6 if i%2 else -.6)      # overflow drips
 for i in range(7): add(tone(65+[0,2,4,7,9,12,14][i],.5,8),13.5+i*.36,.06)               # charging up
 for i in range(7): add(tone(79-[0,2,4,7,9,12,14][i],.5,8),16.9+i*.36,.045)              # discharging
 for i in range(14): add(tone(72+rng.integers(0,12),.2,18),28.8+i*.2,.03,(i%3-1)*.6)     # bubbles
-for s,m in((7,76),(8.2,79),(9.3,84),(24,72),(25.2,84),(32,79),(39.6,81),(41.2,84),(45,76),(47,88),(50.6,77),(51,79),(51.4,84),(53.8,81)): add(tone(m,1.5,3.5),s,.1)
+for i in range(7): add(tone(67+[0,2,4,7,9,12,16][i],.5,9),52.6+i*.2,.06)              # containers arriving
+for s,m in((7,76),(8.2,79),(9.3,84),(24,72),(25.2,84),(32,79),(39.6,81),(41.2,84),(45,76),(47,88),(50.3,77),(52.2,84),(57.8,77),(58.2,79),(58.6,84),(61,81)): add(tone(m,1.5,3.5),s,.1)
 mix=np.stack([L,R],1); fade=np.minimum(1,(DUR-t)/1.2)*np.minimum(1,t/.05); mix*=fade[:,None]
 mix=np.tanh(mix/np.abs(mix).max()*1.5); mix*=.84/np.abs(mix).max()
 os.makedirs('build',exist_ok=True)

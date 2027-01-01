@@ -83,9 +83,19 @@ function s8(t){ // no single winner
   group(1-n,()=>[['li','每天晚上','鋰鐵電池','#7be08f',1],['flow','整夜到隔天','液流、抽蓄水力','#8fb8ff',1.4],['h2','換季備用','氫能','#7fd6c2',1.8]].forEach(([k,a,b,c,at],i)=>{const p=out(t,at,at+.4),y=735+i*245;group(p,()=>{ctx.translate((1-p)*-90,0);card(90,y-105,900,210,44,'#061428e4');ICON[k](215,y,.78,t);text(a,360,y-8,60,{align:'left',c});text(b,360,y+66,52,{align:'left',w:700})})}));
   rich([['你覺得台灣',C.white]],350,96,t,4.1);rich([['最需要',C.white],['哪一種？',C.yellow]],485,112,t,4.3);
   group(n,()=>{ICON.li(250,860,1.15,t);ICON.flow(540,860,1.15,t);ICON.h2(840,860,1.05)});
-  group(out(t,4.5,4.9),()=>{card(60,1150,960,370,32,'#061428e8');text('資料來源',540,1208,34,{w:700});['適用時間：美國桑迪亞國家實驗室（2026）','抽蓄效率：美國西北太平洋國家實驗室','氫能效率：Sierra Club 整理','台南案場：中央社（2024）','加州紀錄：美國太陽能產業協會（2026）','效率與適用時間為概略值・畫面為示意動畫'].forEach((s,i)=>text(s,540,1260+i*46,32,{w:500}))});
+  group(out(t,4.5,4.9),()=>{card(60,1130,960,410,32,'#061428e8');text('資料來源',540,1186,34,{w:700});['適用時間：美國桑迪亞國家實驗室（2026）','抽蓄效率：美國西北太平洋國家實驗室','氫能效率：Sierra Club 整理','台南案場：中央社（2024）','加州紀錄：美國太陽能產業協會（2026）','台灣容量：核能研究所（2018）、經濟部能源署（2025）','效率與適用時間為概略值・畫面為示意動畫'].forEach((s,i)=>text(s,540,1236+i*46,32,{w:500}))});
 }
-const SCENES=[[s1,6],[s2,6.5],[s3,7.3],[s4,8],[s5,8],[s6,8.2],[s7,5.5],[s8,8.5]],X=.35,TAG='再生能源 EP.6 儲能方案';
+function s9(t){ // Taiwan today: what exists, what is being added
+  sky('#0d2f57','#14506b');rich([['那',C.white],['台灣',C.yellow],['呢？',C.white]],350,112,t,.1);rich([['新蓋的多是',C.white],['鋰電池','#7be08f']],485,104,t,2.6);
+  const a=out(t,.6,1.1),b=out(t,2.5,3);
+  group(a,()=>{card(60,610,960,360,44);ctx.save();rr(90,640,290,300,28);ctx.clip();ctx.fillStyle='#8cc6e0';ctx.fillRect(90,640,290,300);poly([[90,760],[170,690],[250,720],[330,850],[380,870],[380,940],[90,940]],'#3f7d5a');poly([[120,735],[215,712],[240,745],[140,760]],'#2f8fd0');line([[225,745],[310,880]],'#e4ebf1',14);ctx.save();ctx.setLineDash([12,16]);ctx.lineDashOffset=-t*60;line([[225,745],[310,880]],'#2f8fd0',7);ctx.restore();wave(280,380,885,t,3,940,'#2f8fd0');ctx.restore();
+    text('現有最大',420,710,48,{align:'left',w:700,c:C.mist});text('抽蓄水力',420,800,72,{align:'left',c:'#8fb8ff'});text('約 2.6 GW',420,905,84,{align:'left'})});
+  group(b,()=>{card(60,1005,960,515,44);ctx.strokeStyle='#7be08f';ctx.lineWidth=7;rr(60,1005,960,515,44);ctx.stroke();ICON.li(225,1160,1.45,t);
+    text('這幾年新增',420,1095,48,{align:'left',w:700,c:C.mist});text('併網型儲能',420,1185,72,{align:'left',c:'#7be08f'});text('約 1.7 GW',420,1290,84,{align:'left'});
+    for(let i=0;i<7;i++){const p=out(t,3.1+i*.2,3.4+i*.2);group(p,()=>{const x=100+i*127,y=1345+(1-p)*40;ctx.fillStyle='#e4ebf1';rr(x,y,116,86,8);ctx.fill();for(let j=0;j<4;j++){ctx.fillStyle=(t*2+i)%5>j?'#7be08f':'#16324f';ctx.fillRect(x+10+j*25,y+14,19,56)}})}
+    text('2025 年底台電向民間採購的合格容量',540,1488,38,{w:600,c:C.mist})});
+}
+const SCENES=[[s1,6],[s2,6.5],[s3,7.3],[s4,8],[s5,8],[s6,8.2],[s7,5.5],[s9,7.2],[s8,8.5]],X=.35,TAG='再生能源 EP.6 儲能方案';
 window.STARTS=SCENES.reduce((a,s)=>[...a,a.at(-1)+s[1]],[0]);window.DURATION=STARTS.at(-1);
 window.renderAt=T=>{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
   let i=STARTS.findIndex((s,k)=>T<STARTS[k+1]);if(i<0)i=SCENES.length-1;const t=T-STARTS[i];
