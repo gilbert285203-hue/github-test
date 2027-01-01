@@ -14,7 +14,7 @@ function globe(t,from,to){const k=io(t,0,1.3),cx=225,cy=795,R=165,lo=lerp(from[0
   g=ctx.createRadialGradient(cx-70,cy-70,R*.5,cx-40,cy-40,R*1.5);g.addColorStop(0,'#02081400');g.addColorStop(1,'#020814b0');disc(cx,cy,R,g);
   const p=out(t,1.1,1.5),[x,y]=pr(to);group(p,()=>{for(let i=0;i<2;i++){const u=(t*.7+i/2)%1;group(1-u,()=>{ctx.strokeStyle=C.yellow;ctx.lineWidth=5;ctx.beginPath();ctx.arc(x,y,10+u*48,0,TAU);ctx.stroke()})}disc(x,y,14,C.yellow);disc(x,y,6,C.deep)})}
 function stat(t,a,b,c){group(out(t,1.3,1.7),()=>{card(425,650,595,300,36);text(a,722,722,46,{w:700,c:C.mist});text(b,722,830,70,{c:C.yellow});text(c,722,906,40,{w:600,c:C.mist})})}
-const P={tw:[121,23.7],eu:[10,49],us:[-98,39],jp:[-222,36.5],cn:[-255,35]};
+const P={tw:[-239,23.7],eu:[10,49],us:[-98,39],jp:[-222,36.5]};
 
 function s1(t){ // everything mixes in the grid
   BG();ctx.fillStyle='#0b2c50';ctx.fillRect(0,1500,W,H);turbine(190,840,140,1060,t*SPIN*1.5);panel(540,1000,1.15);line([[440,1062],[640,1062]],'#8ea9c0',8);
@@ -34,14 +34,14 @@ function s2(t){ // 1,000 kWh becomes a certificate
   rich([['答案是',C.white],['一張憑證',C.yellow]],350,112,t,.1);rich([['證明這些電來自綠能',C.white]],485,92,t,2.8);
 }
 function s3(t){ // Taiwan: bundled
-  BG();globe(t,[60,20],P.tw);stat(t,'憑證累計核發','超過 1,500 萬張','截至 2026 年 7 月');
+  BG();globe(t,P.jp,P.tw);stat(t,'憑證累計核發','超過 1,500 萬張','截至 2026 年 7 月');
   ctx.fillStyle='#2f7a63';ctx.fillRect(0,1480,W,H);turbine(150,1200,130,1480,t*SPIN*1.5);pylon(400,1480,1.05);pylon(650,1480,1.05);line([[150,1290],[325,1291],[475,1291],[575,1291],[725,1291],[850,1390]],'#b9cbd9',5);
   const u=io((t-1.4)%2.6,0,2.2),x=lerp(200,880,u),y=1200-Math.sin(Math.PI*u)*70,ok=t>1.4;factory(905,1480,1.15,t>3.4?1:lin(u,.9,1));
   if(ok)group(Math.min(1,u*8)*(1-lin(u,.96,1)),()=>{ctx.strokeStyle=C.white;ctx.lineWidth=7;ctx.setLineDash([16,12]);rr(x-130,y-88,260,176,50);ctx.stroke();ctx.setLineDash([]);orb(x-60,y,1,t);cert(x+62,y,.72)});
   rich([['台灣：',C.yellow],['綁在一起買',C.white]],350,112,t,.1);rich([['電和憑證，同一筆交易',C.white]],485,88,t,1);
 }
 function s4(t){ // Europe: the certificate travels alone
-  BG();globe(t,P.tw,P.eu);stat(t,'憑證一年核發','約 10.9 億張','2025 年');
+  BG();globe(t,[60,20],P.eu);stat(t,'憑證一年核發','約 10.9 億張','2025 年');
   ctx.fillStyle='#2f7a63';ctx.fillRect(0,1480,595,H);ctx.fillStyle='#3a6f86';ctx.fillRect(595,1480,W,H);ctx.save();ctx.setLineDash([26,20]);line([[595,1010],[595,1900]],'#f7f3e8aa',7);ctx.restore();
   turbine(130,1210,130,1480,t*SPIN*1.5);const c=(t-1.5)%2.4,u=io(c,0,1.9),on=t>1.5;factory(430,1480,1,1);factory(880,1480,1.1,1);
   if(on){group(Math.min(1,u*8)*(1-lin(u,.93,1)),()=>orb(lerp(160,420,u),lerp(1290,1340,u),.85,t));group(Math.min(1,u*8)*(1-lin(u,.96,1)),()=>cert(lerp(170,880,u),lerp(1230,1260,u)-Math.sin(Math.PI*u)*150,.85,Math.sin(t*3)*.1))}
@@ -64,29 +64,34 @@ function s6(t){ // Japan: auction
   group(out(t,2.2,2.6),()=>chip('一年拍賣 4 次',540,1620,C.yellow,C.deep,56));
   rich([['日本：',C.yellow],['憑證拿來拍賣',C.white]],350,104,t,.1);rich([['電力公司和企業來競標',C.white]],485,88,t,1);
 }
-function s7(t){ // China: both routes
-  BG();globe(t,P.jp,P.cn);stat(t,'綠電交易量','2,492 億度','2026 年 1–9 月');
-  [[1000,'綠電交易','電和憑證一起買',1.5,1],[1290,'單買綠證','每張約 5.7 元人民幣',2.5,0]].forEach(([y,a,b,s,both],i)=>group(out(t,s,s+.4),()=>{card(60,y,960,260,36);text(a,110,y+92,62,{align:'left',c:i?GREEN:C.yellow});text(b,110,y+190,44,{align:'left',w:700});
-    const u=((t-s)*.45)%1;factory(925,y+215,.72);group(Math.sin(Math.PI*u),()=>{const x=lerp(600,800,u);if(both)orb(x-45,y+130,.75,t);cert(x+(both?40:0),y+130,.6)})}));
-  rich([['中國：',C.yellow],['兩條路都有',C.white]],350,112,t,.1);rich([['一起買，或只買憑證',C.white]],485,92,t,1);
+function s7(t){ // Taiwan now: demand outlook and price
+  BG();const g=io(t,1,2.8);card(60,620,960,640,36);line([[130,1130],[950,1130]],'#5d7f9d',5);
+  [[330,47,'2026 年',C.mist],[750,421,'2035 年',C.yellow]].forEach(([x,v,l,c],i)=>{const h=v/421*265*(i?g:out(t,.5,1));const gr=ctx.createLinearGradient(0,1130-h,0,1130);gr.addColorStop(0,c);gr.addColorStop(1,i?'#ff8a3c':'#5d7f9d');ctx.fillStyle=gr;rr(x-105,1130-h,210,h,[14,14,0,0]);ctx.fill();group(i?out(t,1,1.3):out(t,.5,.9),()=>{text(Math.round(v*(i?g:1))+' 億度',x,1105-h,64,{c});text(l,x,1205,48,{w:700})})});
+  group(out(t,1.4,1.8),()=>text('企業綠電採購量（推估）',540,705,42,{w:700,c:C.mist}));
+  group(out(t,3.3,3.7),()=>{card(60,1295,960,145,36,C.yellow);text('每度約 5.6 至 6 元',540,1390,70,{c:C.deep})});group(out(t,4.2,4.6),()=>{card(60,1470,960,130,36,C.orange);text('太晚買，可能到 10 元',540,1555,56,{c:C.deep})});
+  rich([['台灣綠電，',C.white],['越來越搶手',C.yellow]],350,98,t,.1);rich([['採購量估十年增至近 9 倍',C.white]],485,84,t,1);
 }
-function s8(t){ // hourly matching
-  sky('#10284d','#3a3563');card(60,620,960,620,36);const q=io(t,.6,2.2),h=io(t,2.4,3.4);
-  for(let i=0;i<24;i++){const x=105+i*36.6,use=300+40*Math.sin(i/24*TAU-2)+30*rnd(i),sun=Math.max(0,Math.sin((i-5.5)/13*Math.PI))*420*(i>5&&i<19),H1=use*q,g=Math.min(H1,sun*q);ctx.fillStyle=lerpC('#5d7f9d','#ff8a3c',h);rr(x,1150-H1,28,H1,6);ctx.fill();if(g>2){ctx.fillStyle=C.yellow;ctx.fillRect(x,1150-g,28,g)}}
-  ['0 時','12 時','24 時'].forEach((s,i)=>text(s,[130,545,950][i],1210,38,{w:700,c:C.mist}));
-  group(out(t,1.6,2),()=>{disc(250,690,16,C.yellow);text('有太陽能',285,705,46,{align:'left',w:700})});group(h,()=>{disc(620,690,16,C.orange);text('缺綠電',655,705,46,{align:'left',w:700})});
-  group(out(t,3.6,4),()=>{card(60,1290,960,250,36,C.yellow);text('國際標準還在研擬',540,1390,64,{c:C.deep});text('預計 2028 年底定案',540,1490,64,{c:C.deep})});
-  rich([['下一步：',C.yellow],['每小時對帳？',C.white]],350,96,t,.1);rich([['晚上用電，也要有綠電',C.white]],485,90,t,.8);
+function s8(t){ // Taiwan: certificates for surplus power
+  BG();card(60,620,960,420,36);const a=io(t,.6,1.5),b=io(t,1.9,2.6),c=out(t,3.2,3.7);
+  group(out(t,.5,.9),()=>text('企業買 10,000 度',540,710,54,{w:800}));ctx.fillStyle='#24456b';rr(110,760,860,120,24);ctx.fill();ctx.save();rr(110,760,860,120,24);ctx.clip();ctx.fillStyle=C.yellow;ctx.fillRect(110,760,688*a,120);ctx.fillStyle=C.orange;ctx.fillRect(798,760,172*b,120);ctx.restore();
+  group(out(t,1.3,1.7),()=>text('用掉 8,000 度',420,970,50,{c:C.yellow}));group(out(t,2.3,2.7),()=>text('餘電 2,000 度',820,970,50,{c:C.orange}));
+  if(c>0){[0,1].forEach(i=>{const u=io(t,3.1+i*.3,3.9+i*.3);if(t>3.1+i*.3)cert(lerp(884,420+i*240,u),lerp(820,1190,u)-Math.sin(Math.PI*u)*60,1.05*lerp(.3,1,u),(i?.07:-.07)*u)});}
+  group(out(t,1.6,2),()=>{card(60,1330,455,230,36);text('以前',287,1410,46,{w:700,c:C.mist});text('效益難認列',287,1500,62)});group(out(t,4,4.4),()=>{card(565,1330,455,230,36,GREEN);text('現在',792,1410,46,{w:700,c:C.deep});text('憑證可轉讓',792,1500,62,{c:C.deep})});
+  rich([['台灣新制：',C.yellow],['餘電有憑證',C.white]],350,92,t,.1);rich([['2026 年 11 月底上路',C.white]],485,88,t,.7);
 }
-function s9(t){ // recap, question, sources
-  const n=io(t,3.5,4);BG();for(let i=0;i<14;i++){const u=(rnd(i)+t*.05)%1;group(.16,()=>cert(rnd(i+20)*W,lerp(H+100,500,u),.5+rnd(i+3)*.6,rnd(i+9)-.5))}
-  turbine(540,830,170,1160,t*SPIN*1.5);shade(.8,400,650);
-  group(1-n,()=>[['台灣','電證綁一起'],['歐洲','憑證分開賣'],['美國','企業簽長約'],['日本','憑證拍賣'],['中國','兩種都有']].forEach(([a,b],i)=>{const p=out(t,.4+i*.3,.8+i*.3),y=540+i*185;group(p,()=>{ctx.translate((1-p)*-90,0);card(60,y,960,160,40,'#061428f0');text(a,100,y+102,64,{align:'left',c:C.yellow});text(b,980,y+102,60,{align:'right'})})}));
-  group((1-n)*out(t,2,2.4),()=>text('各國都有多種做法，這裡只列代表',540,1530,40,{w:600,c:C.mist}));
-  rich([['五個市場，',C.yellow],['各有玩法',C.white]],350,108,t,.1,3.4);rich([['你願意為綠電',C.white]],350,104,t,3.9);rich([['多付一點錢',C.yellow],['嗎？',C.white]],485,112,t,4.1);
-  group(out(t,4.3,4.7),()=>{card(60,1180,960,420,32,'#061428f0');text('資料來源',540,1236,34,{w:700});['台灣：國家再生能源憑證中心季刊（2026/7）','歐洲：AIB 2025 年報（1,091 TWh）','美國：BloombergNEF（含核能等潔淨電力）','日本：JEPX 2026 年度第 1 回拍賣','中國：國家能源局（2026/9、2026/11）','每小時對帳：GHG Protocol 範疇二修訂','圖表：示意動畫，非實際比例'].forEach((s,i)=>text(s,540,1288+i*46,32,{w:500}))});
+function bell(x,y,s,a,c){ctx.save();ctx.translate(x,y-45*s);ctx.rotate(a);ctx.scale(s,s);ctx.translate(0,45);ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(-46,30);ctx.quadraticCurveTo(-32,16,-32,-10);ctx.bezierCurveTo(-32,-58,32,-58,32,-10);ctx.quadraticCurveTo(32,16,46,30);ctx.fill();disc(0,42,11,c);disc(0,-48,8,c);ctx.restore()}
+function s9(t){ // recap, then subscribe and share
+  const n=io(t,3.1,3.6);BG();for(let i=0;i<14;i++){const u=(rnd(i)+t*.05)%1;group(.16,()=>cert(rnd(i+20)*W,lerp(H+100,500,u),.5+rnd(i+3)*.6,rnd(i+9)-.5))}shade(.8,400,650);
+  group(1-n,()=>[['歐洲','憑證分開賣'],['美國','企業簽長約'],['日本','憑證拍賣'],['台灣','電證綁一起']].forEach(([a,b],i)=>{const p=out(t,.4+i*.3,.8+i*.3),y=600+i*205;group(p,()=>{ctx.translate((1-p)*-90,0);card(60,y,960,175,40,'#061428f0');text(a,100,y+112,68,{align:'left',c:C.yellow});text(b,980,y+112,62,{align:'right'})})}));
+  group((1-n)*out(t,1.7,2.1),()=>text('各國都有多種做法，這裡只列代表',540,1485,40,{w:600,c:C.mist}));
+  rich([['四個市場，',C.yellow],['各有玩法',C.white]],350,108,t,.1,3);rich([['喜歡這一集嗎？',C.white]],350,108,t,3.4);rich([['訂閱',C.yellow],['，分享給朋友',C.white]],485,104,t,3.6);
+  const tap=(a)=>1-.08*Math.sin(Math.PI*lin(t,a,a+.3)),btn=(x,at,tp,c,f)=>{const p=out(t,at,at+.45);group(p,()=>{const k=tap(tp)*lerp(.7,1,p);ctx.translate(x,790);ctx.scale(k,k);const r=lin(t,tp+.1,tp+.8);if(r>0&&r<1)group(1-r,()=>{ctx.strokeStyle=c;ctx.lineWidth=8;rr(-220-r*35,-135-r*35,440+r*70,270+r*70,60);ctx.stroke()});ctx.fillStyle=c;rr(-220,-135,440,270,50);ctx.fill();f()})};
+  btn(295,3.8,4.9,'#e8402f',()=>{bell(0,-45,1.15,Math.sin(t*16)*.3*Math.max(0,1-Math.abs(t-5.6)/.8),C.white);text('訂閱',0,92,72)});
+  btn(785,4.1,5.9,GREEN,()=>{ctx.lineJoin=ctx.lineCap='round';ctx.strokeStyle=C.deep;ctx.lineWidth=17;ctx.beginPath();ctx.moveTo(-52,-15);ctx.quadraticCurveTo(-40,-66,22,-66);ctx.stroke();poly([[16,-106],[66,-66],[16,-26]],C.deep);text('分享',0,92,72,{c:C.deep})});
+  group(out(t,4.5,4.9),()=>{card(60,970,960,150,36,C.yellow);text('你願意為綠電多付一點錢嗎？',540,1064,62,{c:C.deep})});
+  group(out(t,4.3,4.7),()=>{card(60,1160,960,420,32,'#061428f0');text('資料來源',540,1216,34,{w:700});['歐洲：AIB 2025 年報（1,091 TWh）','美國：BloombergNEF（含核能等潔淨電力）','日本：JEPX 2026 年度第 1 回拍賣','台灣憑證：國家再生能源憑證中心（2026/7）','台灣採購量、價格：中經院 RE100 年報（2026/12）','台灣新制：再生能源憑證實施辦法（2026/11/30）','餘電數字：舉例說明；圖表：示意動畫'].forEach((s,i)=>text(s,540,1268+i*46,32,{w:500}))});
 }
-const SCENES=[[s1,6.5],[s2,6],[s3,6.5],[s4,6.5],[s5,7.5],[s6,6],[s7,6.5],[s8,6.5],[s9,7.5]],X=.35,TAG='再生能源 EP.8 買綠電';
+const SCENES=[[s1,6],[s2,5.5],[s4,6],[s5,7],[s6,5.5],[s3,6],[s7,6.5],[s8,7],[s9,9]],X=.35,TAG='再生能源 EP.8 買綠電';
 window.STARTS=SCENES.reduce((a,s)=>[...a,a.at(-1)+s[1]],[0]);window.DURATION=STARTS.at(-1);
 window.renderAt=T=>{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
   let i=STARTS.findIndex((s,k)=>T<STARTS[k+1]);if(i<0)i=SCENES.length-1;const t=T-STARTS[i];

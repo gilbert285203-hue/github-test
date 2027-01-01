@@ -1,6 +1,6 @@
 """Original score and effects, synthesised from scratch (no samples, no licensing)."""
 import numpy as np, wave, os, subprocess
-SR,DUR=48000,59.5
+SR,DUR=48000,58.5
 n=int(SR*DUR); rng=np.random.default_rng(7); L=np.zeros(n); R=np.zeros(n)
 hz=lambda m:440*2**((m-69)/12)
 def add(sig,at,g=1,pan=0):
@@ -32,12 +32,12 @@ while b*bar<DUR:
             h=np.diff(rng.standard_normal(int(.06*SR)),prepend=0)*np.exp(-np.arange(int(.06*SR))/SR*70); add(h,at+(k+.5)*beat,.022,.2)
     b+=1
 t=np.arange(n)/SR
-for s in (6.5, 12.5, 19, 25.5, 33, 39, 45.5, 52):   # transitions
+for s in (6, 11.5, 17.5, 24.5, 30, 36, 42.5, 49.5):   # transitions
     w=band(.8,500,5000); x=np.linspace(0,1,len(w)); add(w*np.sin(np.pi*x)**2,s-.3,.13)
-for i in range(16): add(tone(76+[0,2,4,7,9][i%5],.15,22),7+i*.13,.03,(i%3-1)*.5)   # meter counting up
-for s in (41-.05,42.5-.05,44-.05):                                        # auction gavel
+for i in range(16): add(tone(76+[0,2,4,7,9][i%5],.15,22),6.5+i*.13,.03,(i%3-1)*.5)   # meter counting up
+for s in (26.4,27.9,29.4):                                        # auction gavel
     u=np.arange(int(.2*SR))/SR; add(np.sin(2*np.pi*190*u)*np.exp(-u*45)+.5*np.sin(2*np.pi*430*u)*np.exp(-u*70),s,.3,.3)
-for s,m in((2.3,80),(9.3,83),(9.5,88),(13.9,80),(14.3,83),(20.4,81),(21,85),(26.8,80),(28.3,76),(29.3,73),(30.1,83),(34.4,80),(35.2,83),(40.4,81),(41.5,80),(42.3,85),(47.9,73),(49.1,80),(52.4,76),(52.7,78),(53,80),(53.3,83),(53.6,85),(56.1,88)): add(tone(m,1.5,3.5),s,.1)
+for s,m in((2.3,80),(8.7,83),(8.9,88),(12.8,80),(13.5,76),(18.8,80),(20.3,76),(21.3,73),(22,83),(25.8,81),(26.7,80),(31.3,80),(31.7,83),(37,76),(39.3,83),(40.2,73),(44.4,76),(45.6,80),(45.9,83),(46.5,88),(49.9,76),(50.2,78),(50.5,80),(50.8,83),(53,80),(54.4,88),(54.55,92),(55.4,85),(55.55,88)): add(tone(m,1.5,3.5),s,.1)
 mix=np.stack([L,R],1); fade=np.minimum(1,(DUR-t)/1.2)*np.minimum(1,t/.05); mix*=fade[:,None]
 mix=np.tanh(mix/np.abs(mix).max()*1.5); mix*=.84/np.abs(mix).max()
 os.makedirs('build',exist_ok=True)
