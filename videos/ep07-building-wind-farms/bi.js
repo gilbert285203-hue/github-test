@@ -1,15 +1,15 @@
 // Bilingual edition: same scenes, with English added under or beside the Chinese as it is drawn.
 (()=>{
 const H2=(...r)=>r.map((s,i)=>typeof s==='string'?[s,C.white]:[s[0],C.yellow]);
-const HEAD={'離岸風機的腳':H2("An offshore turbine's ",['leg']),'約有 30 層樓高':H2('is about ',['30 storeys'],' tall'),'第 1 步：打樁':H2(['Step 1: '],'drive the piles'),'把鋼管打進海床':H2('Steel pipes into the seabed'),'氣泡幕擋住噪音':H2(['Bubble curtain'],' dampens noise'),
+const HEAD={'這麼大的鋼架，':H2('A steel frame this big:'),'怎麼蓋在海上？':H2(['how do you build it at sea?']),'喜歡這一集嗎？':H2('Enjoyed this episode?'),'訂閱，分享給朋友':H2(['Subscribe'],' and share with friends'),'第 1 步：打樁':H2(['Step 1: '],'drive the piles'),'把鋼管打進海床':H2('Steel pipes into the seabed'),'氣泡幕擋住噪音':H2(['Bubble curtain'],' dampens noise'),
 '第 2 步：放下基礎':H2(['Step 2: '],'lower the foundation'),'三隻腳對準鋼管樁':H2('Three legs meet three piles'),'灌漿，牢牢固定':H2(['Grouted'],' firmly in place'),'第 3 步：裝風機':H2(['Step 3: '],'install the turbine'),'安裝船先站起來':H2('The ship ',['stands up'],' first'),'塔筒':H2('Tower'),'機艙':H2('Nacelle'),'葉片，一片一片裝':H2('Blades, one by one'),'開始轉動':H2('It starts to ',['spin']),
-'第 4 步：鋪海底電纜':H2(['Step 4: '],'lay the subsea cable'),'把電送上岸':H2('Bring the power ',['ashore']),'台灣現在蓋了多少？':H2(['Taiwan'],' so far'),'2026 年 12 月':H2('December 2026'),'離 2035 年目標':H2('The ',['2035 target']),'還有一大段路':H2('is still a long way off'),'四步驟，蓋出一支風機':H2(['Four steps'],' to one turbine'),'你親眼看過':H2('Have you ever seen'),'離岸風機嗎？':H2('an ',['offshore turbine'],'?')};
+'第 4 步：鋪海底電纜':H2(['Step 4: '],'lay the subsea cable'),'把電送上岸':H2('Bring the power ',['ashore']),'台灣現在蓋了多少？':H2(['Taiwan'],' so far'),'2026 年 12 月':H2('December 2026'),'離 2035 年目標':H2('The ',['2035 target']),'還有一大段路':H2('is still a long way off'),'四步驟，蓋出一支風機':H2(['Four steps'],' to one turbine')};
 const SUB={};
 const CHIP={'約 94 公尺':['about 94 m',20],'重約 2,000 噸':['about 2,000 tonnes',20],'減少對鯨豚的干擾':['Less disturbance for dolphins',0],'灌漿固定':['Grouted',30],'船腳撐在海床上':['Legs rest on the seabed',10]};
 const SIDE={'離岸風機':'offshore turbines','超過 5 GW':'Over','全球第 5':'in world','現在':'Now','2027 年第一季目標':'Q1 2027','2035 年目標':'2035 target','打樁':'Piling','放下基礎':'Foundation','裝風機':'Turbine','鋪海底電纜':'Cable','資料來源':'Sources','畫面為示意動畫，未依比例':'Illustrative, not to scale','30 層樓為每層約 3 公尺換算':'1 storey = 3 m'};
-const STACK={'超過 5 GW':['over 5 GW',-28,62,28,38],'全球第 5':['5th in the world',-26,64,28,38],'一點代表一支，位置為示意':['1 dot = 1 turbine, positions illustrative',-14,30,22,25],'離岸風機':['offshore turbines',-4,50,34,34],
+const STACK={'風機藏在海裡的腳':["A turbine's hidden leg",0,114,62,50],'竟有 30 層樓高！':['is 30 storeys tall!',0,118,64,52],'你親眼看過離岸風機嗎？':['Have you ever seen an offshore turbine?',-26,62,26,40],'訂閱':['Subscribe',-16,60,26,38],'分享':['Share',-16,60,26,38],'超過 5 GW':['over 5 GW',-28,62,28,38],'全球第 5':['5th in the world',-26,64,28,38],'一點代表一支，位置為示意':['1 dot = 1 turbine, positions illustrative',-14,30,22,25],'離岸風機':['offshore turbines',-4,50,34,34],
 '卡在哪裡？':['What is in the way?',-28,46,6,30],'海況不穩，施工延後':['Rough seas delayed construction',-18,40,13,28],'部分新風場融資不順':['Some new projects struggle with financing',-13,40,18,28]};
-const keep=s=>s===TAG||!/[\u3000-\u9fff\uff00-\uffef]/.test(s)||/^\d+ 時$|^約 \d+%$|^\d+ 支$|：/.test(s);
+const keep=s=>s===TAG||!/[\u3000-\u9fff\uff00-\uffef]/.test(s)||/^\d+ 時$|^約 \d+%$|^\d+ [支樓]$|：/.test(s);
 const t0=text,r0=rich,need=(D,s)=>{if(!D[s])throw Error('Untranslated: '+s);return D[s]};
 const wid=(s,size,w)=>{ctx.font=`${w} ${size}px ${FONT}`;return ctx.measureText(s).width};
 window.text=(s,x,y,size,o={})=>{

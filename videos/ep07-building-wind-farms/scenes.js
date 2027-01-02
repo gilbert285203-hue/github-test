@@ -1,3 +1,4 @@
+const GREEN='#7be08f';
 function lerpC(a,b,t){const f=(s,i)=>parseInt(s.slice(1+i*2,3+i*2),16);return '#'+[0,1,2].map(i=>Math.round(lerp(f(a,i),f(b,i),clamp(t))).toString(16).padStart(2,'0')).join('')}
 function card(x,y,w,h,r=36,c='#061428d0'){ctx.fillStyle=c;rr(x,y,w,h,r);ctx.fill()}
 function arrow(x0,y0,x1,y1,c,w=18){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);ctx.save();ctx.translate(x0,y0);ctx.rotate(a);poly([[0,-w/2],[L-w*1.8,-w/2],[L-w*1.8,-w*1.25],[L,0],[L-w*1.8,w*1.25],[L-w*1.8,w/2],[0,w/2]],c);ctx.restore()}
@@ -19,14 +20,17 @@ function unit(a=0){LEG.forEach(x=>pile(x,1345));jacket();towerB();[0,1,2].forEac
 function ship(x,y,s,f=1){ctx.save();ctx.translate(x,y);ctx.scale(s*f,s);poly([[-230,-40],[240,-40],[200,45],[-200,45]],'#c8452f');ctx.fillStyle='#f7f3e8';ctx.fillRect(-215,-60,440,22);ctx.fillRect(-200,-150,100,92);ctx.fillStyle='#1b3c5c';for(let i=0;i<3;i++)ctx.fillRect(-188+i*30,-132,20,24);ctx.restore()}
 function whale(x,y,s,t){ctx.save();ctx.translate(x,y+Math.sin(t*1.5)*8);ctx.scale(s,s);ctx.fillStyle='#f3c9cf';ctx.beginPath();ctx.moveTo(-95,5);ctx.bezierCurveTo(-60,-48,40,-45,90,0);ctx.bezierCurveTo(40,30,-50,34,-95,5);ctx.fill();poly([[82,-4],[130,-34+Math.sin(t*4)*6],[116,0],[132,30+Math.sin(t*4)*6]],'#f3c9cf');poly([[0,-34],[30,-62],[34,-30]],'#e9b5bd');disc(-62,-6,5,'#3a2b33');ctx.restore()}
 
-function s1(t){ // hook: the hidden leg
-  const d=io(t,1,3.2);water(t,1020,1480);at(540,1480,.84*.9,()=>{unit2(t)});
-  ctx.fillStyle=`rgba(3,16,32,${.88*(1-d)})`;ctx.fillRect(0,1035,W,H);
-  const p=out(t,2.9,3.5);group(p,()=>{const y0=1480,y1=1480-650*.756;line([[820,y0],[820,y1]],C.white,7);line([[790,y0],[850,y0]],C.white,7);line([[790,y1],[850,y1]],C.white,7)});
-  shade(.85,420,640);rich([['離岸風機的',C.white],['腳',C.yellow]],350,112,t,-.4);rich([['約有',C.white],[' 30 層樓',C.yellow],['高',C.white]],485,112,t,2.4);
-  group(p,()=>{chip('約 94 公尺',875,1150,C.yellow,C.deep,50);chip('重約 2,000 噸',250,1330,'#061428e0',C.white,46)});
+function s1(t){ // hook: the hidden leg next to a 30-storey building, lit from the first frame
+  const y0=1480,hh=491,n=Math.round(lerp(6,30,out(t,0,1.3))),fl=hh/30,q=io(t,3.1,3.6);water(t,1020,1480);glow(600,1230,520,'#8fe3ff',.38);
+  const z=lerp(1.07,1,out(t,-.1,.5));ctx.save();ctx.translate(540,1230);ctx.scale(z,z);ctx.translate(-540,-1230);
+  ctx.save();ctx.translate(110,0);at(540,y0,.756,()=>unit2(t));ctx.restore();
+  ctx.fillStyle='#173f5c';ctx.fillRect(120,y0-n*fl,230,n*fl);for(let k=0;k<n;k++){const y=y0-(k+1)*fl;ctx.fillStyle='#e9eff4';ctx.fillRect(116,y+fl-3,238,3);for(let c=0;c<7;c++){ctx.fillStyle=rnd(k*7+c)>.3?'#ffc53d':'#4d7390';ctx.fillRect(130+c*31,y+3,21,fl-8)}}
+  const top=y0-n*fl;ctx.save();ctx.setLineDash([16,12]);line([[355,top],[560,top]],C.white,5);ctx.restore();group(1,()=>text(n+' 樓',235,top-24,76,{c:C.yellow}));ctx.restore();
+  group(out(t,1.4,1.7),()=>chip('重約 2,000 噸',898,1130,C.yellow,C.deep,40));
+  shade(.9,520,700);const k=lerp(1.12,1,out(t,-.1,.25));group(1-q,()=>{ctx.save();ctx.translate(540,400);ctx.scale(k,k);ctx.translate(-540,-400);text('風機藏在海裡的腳',540,365,114);ctx.restore();group(out(t,.35,.6),()=>text('竟有 30 層樓高！',540,565,118,{c:C.yellow}))});
+  rich([['這麼大的鋼架，',C.white]],350,112,t,3.4);rich([['怎麼蓋在海上？',C.yellow]],485,112,t,3.7);
 }
-function unit2(t){LEG.forEach(x=>pile(x,1345));jacket();ctx.save();ctx.translate(540,705);ctx.scale(.52,.52);ctx.translate(-540,-705);towerB();[0,1,2].forEach(i=>bladeB(t*SPIN+i*TAU/3));nacelle();ctx.restore()}
+function unit2(t){LEG.forEach(x=>pile(x,1345));jacket();ctx.save();ctx.translate(540,705);ctx.scale(.44,.44);ctx.translate(-540,-705);towerB();[0,1,2].forEach(i=>bladeB(t*SPIN+i*TAU/3));nacelle();ctx.restore()}
 const HIT=t=>{let s=0;for(let k=0;k<10;k++)s+=out(t,.8+k*.5,.95+k*.5);return s/10};
 function s2(t){ // piling behind a bubble curtain
   water(t,790,1400);const top=lerp(960,1345,HIT(t)),hit=t>.8&&t<5.8?Math.pow(1-((t-.8)%.5)/.5,2):0;
@@ -88,15 +92,20 @@ function s7(t){ // the road ahead
   [['現在','超過 5 GW',5,'#7fd0f5',.7],['2027 年第一季目標','5.3 GW',5.3,'#7be08f',1.5],['2035 年目標','18.4 GW',18.4,C.yellow,2.3]].forEach(([a,b,v,c,s],i)=>{const q=out(t,s,s+.4),g=io(t,s,s+1.1),y=630+i*205;group(q,()=>{card(60,y,960,185,36);text(a,100,y+66,50,{align:'left',w:700});text(b,980,y+70,64,{align:'right',c});ctx.fillStyle='#24456b';rr(100,y+100,880,50,25);ctx.fill();ctx.save();rr(100,y+100,880,50,25);ctx.clip();ctx.fillStyle=c;rr(100,y+100,880*v/18.4*g,50,25);ctx.fill();ctx.restore()})});
   group(out(t,4,4.5),()=>{card(60,1265,960,300,36,'#ff8a3c');text('卡在哪裡？',540,1345,58,{c:C.deep});text('海況不穩，施工延後',540,1433,50,{c:C.deep,w:800});text('部分新風場融資不順',540,1521,50,{c:C.deep,w:800})});
 }
+function bell(x,y,s,a,c){ctx.save();ctx.translate(x,y-45*s);ctx.rotate(a);ctx.scale(s,s);ctx.translate(0,45);ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(-46,30);ctx.quadraticCurveTo(-32,16,-32,-10);ctx.bezierCurveTo(-32,-58,32,-58,32,-10);ctx.quadraticCurveTo(32,16,46,30);ctx.fill();disc(0,42,11,c);disc(0,-48,8,c);ctx.restore()}
 function s8(t){ // recap, question, sources
   const n=io(t,3.4,4);water(t,1260,1900,'#173f73','#ffb066');ctx.fillStyle='#08304f';ctx.fillRect(0,1290,W,H);glow(540,1180,620,'#ffb347',.6);
-  [[200,1300,.24],[880,1300,.27],[540,1330,.4]].forEach(([x,y,z],i)=>{ctx.save();ctx.beginPath();ctx.rect(0,0,W,1262);ctx.clip();at(x,y+150*z*2,z,()=>{towerB();jacket();[0,1,2].forEach(k=>bladeB(t*SPIN*1.2+i+k*TAU/3));nacelle()});ctx.restore()});
+  [[200,1300,.24],[880,1300,.27],[540,1330,.4]].forEach(([x,y,z],i)=>{ctx.save();ctx.beginPath();ctx.rect(0,0,W,1262);ctx.clip();ctx.globalAlpha=1-n;at(x,y+150*z*2,z,()=>{towerB();jacket();[0,1,2].forEach(k=>bladeB(t*SPIN*1.2+i+k*TAU/3));nacelle()});ctx.restore()});
   shade(.8,400,650);rich([['四步驟',C.yellow],['，蓋出一支風機',C.white]],350,92,t,.1,3.3);
   group(1-n,()=>['打樁','放下基礎','裝風機','鋪海底電纜'].forEach((s,i)=>{const p=out(t,.5+i*.4,.9+i*.4),y=640+i*205;group(p,()=>{ctx.translate((1-p)*-90,0);card(120,y-60,840,165,44,'#061428e4');disc(215,y+22,46,C.yellow);text(String(i+1),215,y+44,62,{c:C.deep});text(s,310,y+46,70,{align:'left'})})}));
-  rich([['你親眼看過',C.white]],350,100,t,3.8);rich([['離岸風機',C.yellow],['嗎？',C.white]],485,112,t,4);
-  group(out(t,4.3,4.7),()=>{card(60,1150,960,410,32,'#061428e8');text('資料來源',540,1206,34,{w:700});['水下基礎：海龍離岸風電計畫','施工流程：台電離岸二期、標準檢驗局','氣泡幕：公視、商業週刊等報導','517 支、超過 5 GW：能源署（2026/12）','5.3 GW 與進度：環境資訊中心、自由財經','30 層樓為每層約 3 公尺換算','畫面為示意動畫，未依比例'].forEach((s,i)=>text(s,540,1256+i*46,32,{w:500}))});
+  rich([['喜歡這一集嗎？',C.white]],350,108,t,3.8);rich([['訂閱',C.yellow],['，分享給朋友',C.white]],485,104,t,4);
+  const tap=(a)=>1-.08*Math.sin(Math.PI*lin(t,a,a+.3)),btn=(x,at,tp,c,f)=>{const p=out(t,at,at+.45);group(p,()=>{const k=tap(tp)*lerp(.7,1,p);ctx.translate(x,790);ctx.scale(k,k);const r=lin(t,tp+.1,tp+.8);if(r>0&&r<1)group(1-r,()=>{ctx.strokeStyle=c;ctx.lineWidth=8;rr(-220-r*35,-135-r*35,440+r*70,270+r*70,60);ctx.stroke()});ctx.fillStyle=c;rr(-220,-135,440,270,50);ctx.fill();f()})};
+  btn(295,4.2,5.3,'#e8402f',()=>{bell(0,-45,1.15,Math.sin(t*16)*.3*Math.max(0,1-Math.abs(t-6)/.8),C.white);text('訂閱',0,92,72)});
+  btn(785,4.5,6.3,GREEN,()=>{ctx.lineJoin=ctx.lineCap='round';ctx.strokeStyle=C.deep;ctx.lineWidth=17;ctx.beginPath();ctx.moveTo(-52,-15);ctx.quadraticCurveTo(-40,-66,22,-66);ctx.stroke();poly([[16,-106],[66,-66],[16,-26]],C.deep);text('分享',0,92,72,{c:C.deep})});
+  group(out(t,4.9,5.3),()=>{card(60,970,960,150,36,C.yellow);text('你親眼看過離岸風機嗎？',540,1064,66,{c:C.deep})});
+  group(out(t,4.7,5.1),()=>{card(60,1160,960,420,32,'#061428e8');text('資料來源',540,1216,34,{w:700});['水下基礎：海龍離岸風電計畫','施工流程：台電離岸二期、標準檢驗局','氣泡幕：公視、商業週刊等報導','517 支、超過 5 GW：能源署（2026/12）','5.3 GW 與進度：環境資訊中心、自由財經','30 層樓為每層約 3 公尺換算','畫面為示意動畫，未依比例'].forEach((s,i)=>text(s,540,1268+i*46,32,{w:500}))});
 }
-const SCENES=[[s1,6],[s2,7.5],[s3,6.5],[s4,9],[s5,6],[s6,7.5],[s7,7.5],[s8,8.5]],X=.35,TAG='再生能源 EP.7 蓋風機';
+const SCENES=[[s1,6],[s2,7.5],[s3,6.5],[s4,9],[s5,6],[s6,7.5],[s7,7.5],[s8,9.5]],X=.35,TAG='再生能源 EP.7 蓋風機';
 window.STARTS=SCENES.reduce((a,s)=>[...a,a.at(-1)+s[1]],[0]);window.DURATION=STARTS.at(-1);
 window.renderAt=T=>{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
   let i=STARTS.findIndex((s,k)=>T<STARTS[k+1]);if(i<0)i=SCENES.length-1;const t=T-STARTS[i];
